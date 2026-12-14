@@ -1,0 +1,19 @@
+name: Windows build
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - shell: pwsh
+        run: |
+          Invoke-WebRequest https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip -OutFile model.zip
+          Expand-Archive model.zip models
+          ./Build-Windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JARVIS-Windows
+          path: dist/JARVIS
